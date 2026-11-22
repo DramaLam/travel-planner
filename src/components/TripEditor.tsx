@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 
 import NewDay from './NewDay';
 import TripDayCard from './TripDayCard';
+import CreateSectionModal from './CreateSectionModal';
+// import TripSection from './TripSection';
 
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { tripRenamed } from '../store/tripSlice';
@@ -10,17 +12,20 @@ import pencilIcon from '../assets/icons/pencil.svg';
 
 import '../styles/TripEditor.css';
 
-import useMessages from '../locales/useMessages'
+import useMessages from '../locales/useMessages';
 
 function TripEditor() {
   const { trip: messages } = useMessages();
 
   const days = useAppSelector((state) => state.trip.days);
+  const groups = useAppSelector((state) => state.trip.groups);
+  const sections = useAppSelector((state) => state.trip.sections);
 
   const title = useAppSelector((state) => state.trip.title);
 
   const [draftTitle, setDraftTitle] = useState(title);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [isModalSectionOpen, setIsModalSectionOpen] = useState(false);
 
   const dispatch = useAppDispatch();
 
@@ -62,8 +67,44 @@ function TripEditor() {
     setCreatingDay(false);
   };
 
+  const handleCancelCreateSection = () => {
+    setIsModalSectionOpen(false);
+  };
+
+  const unassignedDays = useMemo(() => {
+    const dayNumbers = new Map<string, number>();
+
+    let number = 0;
+
+    groups.forEach((group) => {
+      group.dayIds.forEach((dayId) => {
+        number += 1;
+        dayNumbers.set(dayId, number);
+      });
+    });
+
+    const group = groups.find((group) => group.type === 'unassigned');
+
+    return (group?.dayIds ?? []).flatMap((dayId) => {
+      const day = days.find((day) => day.id === dayId);
+
+      return day
+        ? [{ ...day, dayNumber: dayNumbers.get(dayId)! }]
+        : [];
+    });
+  }, [groups, days]);
+
+  const dayNumbers = new Map<string, number>();
+
+  groups.forEach((group) => {
+    group.dayIds.forEach((dayId) => {
+      dayNumbers.set(dayId, dayNumbers.size + 1);
+    });
+  });
+
   return (
     <main className="main" id="route">
+      {/* Title */}
       <div className="trip-editor__heading">
         <div className="trip-editor__title-row">
           {isEditingTitle ? (
@@ -161,7 +202,25 @@ function TripEditor() {
         </p>
       </div>
 
-      <section className='form'>
+      <button
+        type='button'
+        className='add-section'
+        onClick={() => setIsModalSectionOpen(true)}
+      >
+        ДОБАВИТЬ РАЗДЕЛ
+      </button>
+
+      {isModalSectionOpen && (
+        <CreateSectionModal
+          unassignedDays={unassignedDays}
+          onCancel={handleCancelCreateSection}
+        />
+      )}
+
+      <section className={(days.length === 0 && !isCreatingDay) 
+        ? 'form form__not-sections' 
+        : 'form'
+      }>
         {/* No one days */}
         {days.length === 0 && !isCreatingDay && (
           <div className='trip-editor__day__title-group'>
@@ -177,12 +236,66 @@ function TripEditor() {
 
         {/* Days */}
         <div className='trip-content'>
-          {days.map((day, index) => (
-            <TripDayCard
-              key={day.id}
-              day={day}
-              dayNumber={index + 1}
-            />
+          {groups.map(group => (
+            <div
+              key={group.id}
+              // className='trip-group trip-group__section'
+              className={
+                group.type === 'section'
+                  ? 'trip-group trip-group__section'
+                  : 'trip-group trip-group__unassigned'
+              }
+            >
+              {group.type === 'section' ? (
+                <div className="trip-group__heading">
+                  <div className="trip-group__icon">
+                    <svg
+                      width="29"
+                      height="29"
+                      viewBox="0 0 29 29"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M6.04167 25.375V6.04167L16.9167 3.625V25.375M16.9167 9.66667H22.9583V25.375M3.625 25.375H25.375M9.66667 8.45833H12.0833M9.66667 13.2917H12.0833M9.66667 18.125H12.0833M9.66667 22.9583H12.0833M20.5417 13.2917V15.7083M20.5417 19.3333V21.75"
+                        strokeWidth="1.93333"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        stroke="currentColor"
+                      />
+                    </svg>
+                  </div>
+
+                  <h2 className="trip-group__title">
+                    {sections.find(section => section.id === group.sectionId)?.title}
+                  </h2>
+                </div>
+              ) : null}
+
+              <div className='trip-group__days'>
+                {group.dayIds.map((dayId) => {
+                  const day = days.find(d => d.id === dayId)
+
+                  if (!day) return null;
+
+                  const dayNumber = dayNumbers.get(dayId);
+
+                  if (!day || dayNumber === undefined) return null;
+
+                  return (
+                    <div className="trip-group__day" key={day.id}>
+                      <div className="trip-group__step-marker" aria-hidden="true" />
+                      
+                      <TripDayCard
+                        day={day}
+                        dayNumber={dayNumber}
+                      />
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
           ))}
 
           {isCreatingDay && (

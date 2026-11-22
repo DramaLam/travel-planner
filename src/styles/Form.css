@@ -1,10 +1,13 @@
 .form {
-  padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--color-border-default);
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.form__not-sections {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-default);
   background-color: var(--color-surface-card);
 }
 

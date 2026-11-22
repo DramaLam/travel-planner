@@ -215,3 +215,22 @@
   width: 1px;
   background-color: var(--color-border-default);
 }
+
+.trip-day__collapse-icon {
+  transform: rotate(90deg);
+}
+
+.trip-day__collapse-icon-top,
+.trip-day__collapse-icon-bottom {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.sidebar--collapsed .trip-day__collapse-icon-top {
+  transform: rotate(90deg);
+}
+
+.sidebar--collapsed .trip-day__collapse-icon-bottom {
+  transform: rotate(-90deg);
+}

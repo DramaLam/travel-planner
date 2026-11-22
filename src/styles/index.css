@@ -82,6 +82,11 @@ button:hover {
   background-color: var(--color-action-primary);
 }
 
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-primary:hover {
   background-color: var(--color-action-primary-hover);
 }

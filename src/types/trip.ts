@@ -53,3 +53,22 @@ export type TripDay = {
   date: string;
   steps: TripStep[];
 };
+
+export type TripSectionData = {
+  id: string;
+  title: string;
+  color: string;
+};
+
+export type TripDayGroup = {
+  id: string;
+  type: 'section' | 'unassigned';
+  sectionId: string | null;
+  dayIds: string[];
+};
+
+export type SectionDraft = {
+  name: string;
+  color: string;
+  days: string[];
+};

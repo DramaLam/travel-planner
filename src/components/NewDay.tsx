@@ -118,7 +118,7 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
   };
 
   return (
-    <form className="form" onSubmit={handleSaveDay}>
+    <form className="form form__not-sections" onSubmit={handleSaveDay}>
       <div className='form__intro'>
         <div className="form__heading">
           <span className="trip__day-number">

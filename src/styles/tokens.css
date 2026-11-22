@@ -63,6 +63,7 @@
   --color-section-blue-tint: #eaf5ff;
   --color-section-gray-accent: #778095;
   --color-section-gray-tint: #f0f1f5;
+  --color-section-gray-marker: #c4c8d4;
 
   /* Дополнительные цвета reference из макета */
   --color-reference-dad4ea: #dad4ea;
@@ -136,6 +137,7 @@
   --color-section-blue-tint: #29343e;
   --color-section-gray-accent: #b9c6d1;
   --color-section-gray-tint: #282a30;
+  --color-section-gray-marker: #9AA4B4;
 
   /* Дополнительные цвета reference */
   --color-reference-dad4ea: #28282e;

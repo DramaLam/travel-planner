@@ -27,7 +27,7 @@ function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: N
   const [activeTimeField, setActiveTimeField] = useState<ActiveTimeField>('startTime')
 
   return (
-    <section className='form'>
+    <section className='form form__not-sections'>
       {/* Step header */}
       <div className='form__step-title-group'>
         <h3 className='form__step-title'>
@@ -492,9 +492,6 @@ function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: N
           </div>
         </div>
       </div>
-
-      {/* Debug output */}
-      {/* <pre>{JSON.stringify(step, null, 2)}</pre> */}
     </section>
   );
 }

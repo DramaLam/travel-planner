@@ -4,7 +4,6 @@ import type { TripDay, TripStep } from '../types/trip';
 import { useAppSelector } from '../store/hooks';
 
 import settingIcon from '../assets/icons/setting.svg';
-import hidden from '../assets/icons/hidden.svg';
 import more from '../assets/icons/more.svg';
 
 import '../styles/TripDayCard.css';
@@ -23,6 +22,10 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
   const { trip: messages } = useMessages();
 
   const [isCollapsed, setIsCollapsed] = useState(false);
+
+  const toggleLabel = isCollapsed
+    ? messages.expandStep
+    : messages.collapseStep;
 
   // Date
   const date = day.date
@@ -104,13 +107,28 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
           >
             <img src={settingIcon} alt="" width="20" height="20" />
           </button>
-          
+
           <button
-            type='button'
-            className='trip__icon'
-            aria-label={messages.stepsHidden}
+            type="button"
+            className={isCollapsed ? 'trip__icon sidebar--collapsed' : 'trip__icon'}
+            aria-expanded={!isCollapsed}
+            aria-label={toggleLabel}
+            onClick={() => setIsCollapsed((previous) => !previous)}
           >
-            <img src={hidden} alt="" width="20" height="20" />
+            <svg
+              className="trip-day__collapse-icon"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.33333"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path className="trip-day__collapse-icon-top" d="M12.5 5L7.5 10" />
+              <path className="trip-day__collapse-icon-bottom" d="M7.5 10L12.5 15" />
+            </svg>
           </button>
         </div>
 

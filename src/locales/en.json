@@ -39,6 +39,8 @@
     "firstDayText": "Start with a day, then add steps to it.",
     "daySetting": "Day settings",
     "stepsHidden": "Expand or collapse steps",
+    "collapseStep": "Collapse step",
+    "expandStep": "Expand step",
     "addStep": "Add step"
   },
 
@@ -129,5 +131,22 @@
       "label": "Details shown below the description",
       "example": "~€15 per person · ~1.5 hours · If we feel like it"
     }
+  },
+
+  "createSectionModal": {
+    "title": "New section",
+    "name": {
+      "label": "Name",
+      "placeholder": "What do these days have in common?"
+    },
+    "color": {
+      "label": "Color"
+    },
+    "availableDays": "Unassigned days",
+    "availableDaysDescription": "Only days that aren't part of a section yet. You can move the others using the day menu",
+    "selectAtLeastOneDay": "Please select at least 1 day!",
+    "noUnassignedDays": "At least 1 unassigned day is required to create a section!",
+    "cancel": "Cancel",
+    "create": "Create section"
   }
 }
