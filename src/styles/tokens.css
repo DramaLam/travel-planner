@@ -54,16 +54,59 @@
   --color-overlay-dim: #243b3b;
   --color-base-black: #000000;
 
+  
   /* Цвета разделов */
+  /* Purple */
   --color-section-purple-accent: #7144da;
   --color-section-purple-tint: #eee8ff;
+  --color-section-purple-marker: #a68eea;
+
+  /* Orange */
   --color-section-orange-accent: #c36948;
   --color-section-orange-tint: #fff0e9;
+  --color-section-orange-marker: #e0a68e;
+
+  /* Blue */
   --color-section-blue-accent: #2481c9;
   --color-section-blue-tint: #eaf5ff;
+  --color-section-blue-marker: #7eb7e4;
+
+  /* Green */
+  --color-section-green-accent: #439b68;
+  --color-section-green-tint: #edf6ef;
+  --color-section-green-marker: #a1cdb0;
+
+  /* Pink */
+  --color-section-pink-accent: #c55e7e;
+  --color-section-pink-tint: #f9eff2;
+  --color-section-pink-marker: #e2aebe;
+
+  /* Yellow */
+  --color-section-yellow-accent: #c99520;
+  --color-section-yellow-tint: #fff6e3;
+  --color-section-yellow-marker: #e7c77e;
+
+  /* Teal */
+  --color-section-teal-accent: #3195a7;
+  --color-section-teal-tint: #eaf4f6;
+  --color-section-teal-marker: #98cad3;
+
+  /* Indigo */
+  --color-section-indigo-accent: #405bc8;
+  --color-section-indigo-tint: #eef1ff;
+  --color-section-indigo-marker: #a8b5f0;
+
+  /* Olive */
+  --color-section-olive-accent: #78a843;
+  --color-section-olive-tint: #f1f7e9;
+  --color-section-olive-marker: #b7d18f;
+
+  /* Gray — default */
   --color-section-gray-accent: #778095;
   --color-section-gray-tint: #f0f1f5;
   --color-section-gray-marker: #c4c8d4;
+
+
 
   /* Дополнительные цвета reference из макета */
   --color-reference-dad4ea: #dad4ea;
@@ -128,16 +171,58 @@
   --color-overlay-dim: #000000;
   --color-base-black: #000000;
 
+
   /* Цвета разделов */
+  /* Purple */
   --color-section-purple-accent: #c4b1e5;
   --color-section-purple-tint: #302b39;
+  --color-section-purple-marker: #8873ae;
+
+  /* Orange */
   --color-section-orange-accent: #e8ac83;
   --color-section-orange-tint: #382e26;
+  --color-section-orange-marker: #aa7958;
+
+  /* Blue */
   --color-section-blue-accent: #92c8ee;
   --color-section-blue-tint: #29343e;
+  --color-section-blue-marker: #608eae;
+
+  /* Green */
+  --color-section-green-accent: #91d2a8;
+  --color-section-green-tint: #26372e;
+  --color-section-green-marker: #5c9872;
+
+  /* Pink */
+  --color-section-pink-accent: #e5a1b8;
+  --color-section-pink-tint: #3b2b33;
+  --color-section-pink-marker: #a86e83;
+
+  /* Yellow */
+  --color-section-yellow-accent: #e9c477;
+  --color-section-yellow-tint: #3b3527;
+  --color-section-yellow-marker: #aa8a4c;
+
+  /* Teal */
+  --color-section-teal-accent: #8bcbd5;
+  --color-section-teal-tint: #27383d;
+  --color-section-teal-marker: #5d929b;
+
+  /* Indigo */
+  --color-section-indigo-accent: #a4b3f2;
+  --color-section-indigo-tint: #2b3046;
+  --color-section-indigo-marker: #6879b5;
+
+  /* Olive */
+  --color-section-olive-accent: #b1d68b;
+  --color-section-olive-tint: #303a29;
+  --color-section-olive-marker: #829f5e;
+
+  /* Gray — default */
   --color-section-gray-accent: #b9c6d1;
   --color-section-gray-tint: #282a30;
   --color-section-gray-marker: #9AA4B4;
+
 
   /* Дополнительные цвета reference */
   --color-reference-dad4ea: #28282e;

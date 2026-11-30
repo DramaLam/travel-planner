@@ -136,7 +136,7 @@
 }
 
 .trip-group__section {
-  background-color: var(--color-section-purple-tint);
+  background-color: var(--section-tint);
 }
 
 .trip-group__unassigned {
@@ -163,7 +163,7 @@
   border-radius: 50%;
   border: 2px solid var(--color-surface-card);
   color: var(--color-surface-card);
-  background-color: var(--color-section-purple-accent);
+  background-color: var(--section-accent);
 }
 
 .trip-group__heading::after {
@@ -176,7 +176,7 @@
   transform: translateX(-50%);
   width: 4px;
   border-radius: 2px;
-  background-color: var(--color-section-purple-accent);
+  background-color: var(--section-accent);
 }
 
 .trip-group__step-marker {
@@ -193,18 +193,18 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid var(--color-section-purple-tint);
+  border: 2px solid var(--section-tint);
   background:
     radial-gradient(
       circle,
       color-mix(
         in srgb,
-        var(--color-section-purple-accent) 55%,
+        var(--section-accent) 55%,
         transparent
       ) 90%,
       transparent 90%
     ),
-    var(--color-section-purple-tint);
+    var(--section-tint);
   z-index: 1;
 }
 
@@ -221,7 +221,7 @@
 }
 
 .trip-group__section .trip-group__step-marker::after {
-  background-color: var(--color-section-purple-accent);
+  background-color: var(--section-accent);
 }
 
 .trip-group__unassigned .trip-group__step-marker::after {
@@ -290,9 +290,14 @@
   font-size: 28px;
   font-weight: 400;
   line-height: 36px;
-  color: var(--color-action-primary);
-  background-color: var(--color-surface-accent-subtle);
+  color: var(--section-accent);
+  background-color: var(--section-tint);
 }
+
+/* .trip-group__unassigned .trip__day-number {
+  color: var(--color-section-gray-accent);
+  background-color: var(--color-section-gray-tint);
+} */
 
 .trip__day-number-text {
   transform: translateY(-4px);

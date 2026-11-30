@@ -57,7 +57,7 @@ export type TripDay = {
 export type TripSectionData = {
   id: string;
   title: string;
-  color: string;
+  color: SectionColor;
 };
 
 export type TripDayGroup = {
@@ -69,6 +69,18 @@ export type TripDayGroup = {
 
 export type SectionDraft = {
   name: string;
-  color: string;
+  color: SectionColor;
   days: string[];
 };
+
+export type SectionColor =
+  | 'purple'
+  | 'orange'
+  | 'blue'
+  | 'green'
+  | 'pink'
+  | 'yellow'
+  | 'teal'
+  | 'indigo'
+  | 'olive'
+  | 'gray';

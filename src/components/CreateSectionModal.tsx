@@ -1,13 +1,13 @@
 import { useState } from 'react';
 
-import type { TripDay } from '../types/trip';
-
 import { useDispatch } from 'react-redux';
 import type { AppDispatch } from '../store/store';
 import { sectionAdded } from '../store/tripSlice';
 
 import type {
+  TripDay,
   SectionDraft,
+  SectionColor
 } from '../types/trip';
 
 import '../styles/CreateSectionModal.css';
@@ -16,7 +16,7 @@ import useMessages from '../locales/useMessages';
 
 const initialForm: SectionDraft = {
   name: '',
-  color: '#7144DA',
+  color: 'purple',
   days: [],
 };
 
@@ -25,16 +25,16 @@ type NewSection = {
   onCancel: () => void;
 };
 
-const colors = [
-  '#7144DA',
-  '#C96746',
-  '#2787D1',
-  '#399982',
-  '#C45E7E',
-  '#B58D38',
-  '#3193A5',
-  '#6269C4',
-  '#82964D',
+const colors: SectionColor[] = [
+  'purple',
+  'orange',
+  'blue',
+  'green',
+  'pink',
+  'yellow',
+  'teal',
+  'indigo',
+  'olive',
 ];
 
 function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
@@ -52,7 +52,7 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
     setState((prev) => ({ ...prev, name: value }));
   };
 
-  const handleColorChange = (color: string) => {
+  const handleColorChange = (color: SectionColor) => {
     setState((prev) => ({ ...prev, color }));
   };
 
@@ -106,8 +106,8 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
         </div>
 
         {/* Color */}
-        <fieldset className='form__field modal-section update-soon'>
-          <legend className='form__label modal-section__label update-soon'>
+        <fieldset className='form__field modal-section'>
+          <legend className='form__label modal-section__label'>
             {messages.color.label}
           </legend>
 
@@ -119,12 +119,13 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
                   name="section-color"
                   value={color}
                   checked={state.color === color}
-                  onChange={() => handleColorChange(color) 
-                  }
+                  onChange={() => handleColorChange(color)}
                 />
                 <span
                   className="color-picker__circle"
-                  style={{ backgroundColor: color }}
+                  style={{
+                    backgroundColor: `var(--color-section-${color}-accent)`,
+                  }}
                 >
                   <svg
                     width="11"

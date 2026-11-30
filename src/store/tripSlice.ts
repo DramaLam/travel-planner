@@ -2,6 +2,7 @@ import type {
   TripDay,
   TripSectionData,
   TripDayGroup,
+  SectionColor,
 } from '../types/trip';
 
 import { trip as messages } from '../locales/ru.json';
@@ -157,7 +158,7 @@ const tripSlice = createSlice({
         state.groups = mergedGroups;
       },
 
-      prepare(title: string, color: string, dayIds: string[]) {
+      prepare(title: string, color: SectionColor, dayIds: string[]) {
         return {
           payload: {
             section: {

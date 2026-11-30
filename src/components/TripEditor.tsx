@@ -3,7 +3,6 @@ import { useState, useMemo } from 'react';
 import NewDay from './NewDay';
 import TripDayCard from './TripDayCard';
 import CreateSectionModal from './CreateSectionModal';
-// import TripSection from './TripSection';
 
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { tripRenamed } from '../store/tripSlice';
@@ -236,67 +235,83 @@ function TripEditor() {
 
         {/* Days */}
         <div className='trip-content'>
-          {groups.map(group => (
-            <div
-              key={group.id}
-              // className='trip-group trip-group__section'
-              className={
-                group.type === 'section'
-                  ? 'trip-group trip-group__section'
-                  : 'trip-group trip-group__unassigned'
-              }
-            >
-              {group.type === 'section' ? (
-                <div className="trip-group__heading">
-                  <div className="trip-group__icon">
-                    <svg
-                      width="29"
-                      height="29"
-                      viewBox="0 0 29 29"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6.04167 25.375V6.04167L16.9167 3.625V25.375M16.9167 9.66667H22.9583V25.375M3.625 25.375H25.375M9.66667 8.45833H12.0833M9.66667 13.2917H12.0833M9.66667 18.125H12.0833M9.66667 22.9583H12.0833M20.5417 13.2917V15.7083M20.5417 19.3333V21.75"
-                        strokeWidth="1.93333"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        stroke="currentColor"
-                      />
-                    </svg>
-                  </div>
+          {groups.map(group => {
+            const section = sections.find(
+              (section) => section.id === group.sectionId
+            );
 
-                  <h2 className="trip-group__title">
-                    {sections.find(section => section.id === group.sectionId)?.title}
-                  </h2>
-                </div>
-              ) : null}
+            if (group.type === 'section' && !section) return null;
 
-              <div className='trip-group__days'>
-                {group.dayIds.map((dayId) => {
-                  const day = days.find(d => d.id === dayId)
+            const color = section?.color ?? 'gray';
 
-                  if (!day) return null;
+            const sectionStyle = {
+              '--section-accent': `var(--color-section-${color}-accent)`,
+              '--section-tint': `var(--color-section-${color}-tint)`,
+              '--section-marker': `var(--color-section-${color}-marker)`,
+            } as React.CSSProperties;
 
-                  const dayNumber = dayNumbers.get(dayId);
-
-                  if (!day || dayNumber === undefined) return null;
-
-                  return (
-                    <div className="trip-group__day" key={day.id}>
-                      <div className="trip-group__step-marker" aria-hidden="true" />
-                      
-                      <TripDayCard
-                        day={day}
-                        dayNumber={dayNumber}
-                      />
+             return (
+              <div
+                key={group.id}
+                className={
+                  group.type === 'section'
+                    ? 'trip-group trip-group__section'
+                    : 'trip-group trip-group__unassigned'
+                }
+                style={sectionStyle}
+              >
+                {group.type === 'section' ? (
+                  <div className="trip-group__heading">
+                    <div className="trip-group__icon">
+                      <svg
+                        width="29"
+                        height="29"
+                        viewBox="0 0 29 29"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M6.04167 25.375V6.04167L16.9167 3.625V25.375M16.9167 9.66667H22.9583V25.375M3.625 25.375H25.375M9.66667 8.45833H12.0833M9.66667 13.2917H12.0833M9.66667 18.125H12.0833M9.66667 22.9583H12.0833M20.5417 13.2917V15.7083M20.5417 19.3333V21.75"
+                          strokeWidth="1.93333"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          stroke="currentColor"
+                        />
+                      </svg>
                     </div>
-                  )
-                })}
+
+                    <h2 className="trip-group__title">
+                      {section?.title}
+                    </h2>
+                  </div>
+                ) : null}
+
+                <div className='trip-group__days'>
+                  {group.dayIds.map((dayId) => {
+                    const day = days.find(d => d.id === dayId)
+
+                    if (!day) return null;
+
+                    const dayNumber = dayNumbers.get(dayId);
+
+                    if (!day || dayNumber === undefined) return null;
+
+                    return (
+                      <div className="trip-group__day" key={day.id}>
+                        <div className="trip-group__step-marker" aria-hidden="true" />
+                        
+                        <TripDayCard
+                          day={day}
+                          dayNumber={dayNumber}
+                        />
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           {isCreatingDay && (
             <NewDay
