@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import NewStep from './NewStep';
 
@@ -51,6 +51,10 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
   const dispatch = useAppDispatch();
   const [state, setState] = useState(initialForm);
 
+  const [isSaveAttempted, setIsSaveAttempted] = useState(false);
+
+  const stepNameRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
   const handleDayNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setState((prev) => ({ ...prev, name: value }));
@@ -101,6 +105,21 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
   const handleSaveDay = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setIsSaveAttempted(true);
+
+    const emptyStep = state.steps.find((step) => !step.name.trim());
+
+    if (emptyStep) {
+      stepNameRefs.current[emptyStep.id]?.focus();
+      return;
+    }
+
+    const hasInvalidTime = state.steps.some(
+      (step) => step.startTime && step.endTime && step.startTime >= step.endTime
+    );
+
+    if (hasInvalidTime) return;
+
     const savedSteps = state.steps.map (step => {
       const { visibleFields, attachments, ...savedStep } = step;
       return savedStep;
@@ -132,6 +151,7 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
       </div>
 
       <div className='form__group'>
+        {/* Day name */}
         <div className='form__field'>
           <label htmlFor="" className='form__label'>{messages.name.label} *</label>
           <input
@@ -143,6 +163,7 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
           />
         </div>
 
+        {/* Day date */}
         <div  className='form__field'>
           <label htmlFor="" className='form__label'>{messages.date.label}</label>
           <input
@@ -153,8 +174,20 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
           />
         </div>
 
+        {/* Steps */}
         {state.steps.map((step, index) => (
-          <NewStep key={step.id} step={step} stepNumber={index + 1} onStepDelete={handleDeleteStep} onFieldChange={handleStepFieldChange} onFieldAdd={handleStepFieldAdd}/>
+          <NewStep
+            key={step.id}
+            step={step}
+            stepNumber={index + 1}
+            onStepDelete={handleDeleteStep}
+            onFieldChange={handleStepFieldChange}
+            onFieldAdd={handleStepFieldAdd}
+            isSaveAttempted={isSaveAttempted}
+            nameInputRef={(element) => {
+              stepNameRefs.current[step.id] = element;
+            }}
+          />
         ))}
         
         {/* Step button */}

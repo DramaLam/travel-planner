@@ -286,3 +286,23 @@
   color: var(--color-action-primary-hover);
   background-color: transparent;
 }
+
+.form__error {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-status-danger-foreground);
+}
+
+.form__input-error {
+  color: var(--color-status-danger-foreground);
+  -webkit-text-fill-color: var(--color-status-danger-foreground);
+  border-color: var(--color-status-danger-foreground);
+}
+
+.form__input-error:focus {
+  border-color: var(--color-status-danger-foreground);
+  outline: 2px solid var(--color-status-danger-background);
+  outline-offset: 2px;
+}

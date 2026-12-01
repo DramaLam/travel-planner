@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import type {
   TripDay,
@@ -53,7 +53,10 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const [addedDay, setAddedDay] = useState(false);
-  const [stateStep, setStateStep] = useState<StepDraft>(createEmptyStep);;
+  const [stateStep, setStateStep] = useState<StepDraft>(createEmptyStep);
+  const [isSaveAttempted, setIsSaveAttempted] = useState(false);
+
+  const stepNameRef = useRef<HTMLInputElement | null>(null);
 
   const toggleLabel = isCollapsed
     ? messages.expandStep
@@ -120,6 +123,7 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
 
     setStateStep(newStep);
     setAddedDay(true);
+    setIsSaveAttempted(false);
   };
 
   const handleStepFieldChange = ( _stepId: string, field: StepTextField,  value: string ) => {
@@ -136,9 +140,19 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
   const handleDeleteStep = ( _stepId: string ) => {
     setStateStep(createEmptyStep());
     setAddedDay(false);
+    setIsSaveAttempted(false);
   };
 
   const handleSaveStep = () => {
+    setIsSaveAttempted(true);
+
+    if (!stateStep.name.trim()) {
+      stepNameRef.current?.focus();
+      return;
+    }
+
+    if ((stateStep.startTime && stateStep.endTime) && stateStep.endTime < stateStep.startTime) return;
+
     const { visibleFields, attachments, ...savedStep } = stateStep;
     dispatch(stepAdded({ dayId: day.id, step: savedStep }));
 
@@ -277,6 +291,8 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
                 onStepDelete={handleDeleteStep}
                 onFieldChange={handleStepFieldChange}
                 onFieldAdd={handleStepFieldAdd}
+                isSaveAttempted={isSaveAttempted}
+                nameInputRef={stepNameRef}
               />
 
               <button

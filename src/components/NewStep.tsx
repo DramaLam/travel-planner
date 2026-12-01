@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import type { StepDraft, StepTextField, StepOptionalField } from '../types/trip';
 
@@ -7,6 +7,8 @@ import useMessages from '../locales/useMessages';
 type NewStepProps = {
   step: StepDraft;
   stepNumber: number;
+  isSaveAttempted: boolean;
+  nameInputRef: React.Ref<HTMLInputElement>;
   onFieldChange: (
     stepId: string,
     field: StepTextField,
@@ -21,10 +23,24 @@ type ActiveTimeField =
   | 'endTime';
 
 
-function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: NewStepProps) {
+function NewStep({
+  step,
+  stepNumber,
+  onStepDelete,
+  onFieldChange,
+  onFieldAdd,
+  isSaveAttempted,
+  nameInputRef,
+}: NewStepProps) {
   const { newStep: messages } = useMessages();
   
-  const [activeTimeField, setActiveTimeField] = useState<ActiveTimeField>('startTime')
+  const [activeTimeField, setActiveTimeField] = useState<ActiveTimeField>('startTime');
+
+  const hasNameError = !step.name.trim();
+  
+  const hasTimeError =
+    Boolean(step.startTime && step.endTime) &&
+    step.endTime < step.startTime;
 
   return (
     <section className='form form__not-sections'>
@@ -72,7 +88,9 @@ function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: N
             {messages.name.label} *
           </label>
 
-          <div className="form__input-group">
+          <div
+            className={`form__input-group ${(hasNameError && isSaveAttempted) ? 'form__input-error' : ''}`}
+          >
             <button
               type="button"
               className="form__icon-button"
@@ -87,8 +105,8 @@ function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: N
               value={step.name}
               className="form__input form__input--embedded"
               placeholder={messages.name.placeholder}
+              ref={nameInputRef}
               onChange={(e) => onFieldChange(step.id, "name", e.target.value)}
-              required
             />
           </div>
         </div>
@@ -129,13 +147,19 @@ function NewStep({ step, stepNumber, onStepDelete, onFieldChange, onFieldAdd}: N
                 id={`${step.id}-endTime`}
                 value={step.endTime}
                 type="time"
-                className='form__input'
+                className={`form__input ${hasTimeError ? 'form__input-error' : ''}`}
                 placeholder={messages.time.placeholder}
                 onFocus={() => setActiveTimeField('endTime')}
                 onChange={(e) => onFieldChange(step.id, "endTime", e.target.value)}
               />
             </div>
           </div>
+
+          {hasTimeError && (
+            <p className="form__error">
+              {messages.timeError}
+            </p>
+          )}
 
           {/* Quick time options */}
           <div className='form__time-group'>

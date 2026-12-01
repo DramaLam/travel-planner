@@ -43,6 +43,7 @@
   /* Статусы */
   --color-status-saved: #267f7c;
   --color-status-danger-foreground: #a44848;
+  --color-status-danger-background: #f8e2e2;
   --color-status-warning-foreground: #986a20;
   --color-status-warning-background: #fff4df;
   --color-status-info-foreground: #2481c9;
@@ -78,7 +79,7 @@
 
   /* Pink */
   --color-section-pink-accent: #c55e7e;
-  --color-section-pink-tint: #f9eff2;
+  --color-section-pink-tint: #fcf0f4;
   --color-section-pink-marker: #e2aebe;
 
   /* Yellow */
@@ -160,6 +161,7 @@
   /* Статусы */
   --color-status-saved: #90d5c5;
   --color-status-danger-foreground: #f4a4a4;
+  --color-status-danger-background: #a44848;
   --color-status-warning-foreground: #e9bd7d;
   --color-status-warning-background: #342b20;
   --color-status-info-foreground: #9dc9f4;
