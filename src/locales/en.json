@@ -131,7 +131,9 @@
     "preview": {
       "label": "Details shown below the description",
       "example": "~€15 per person · ~1.5 hours · If we feel like it"
-    }
+    },
+
+    "timeError": "End time must be later than start time"
   },
 
   "createSectionModal": {
