@@ -1,7 +1,16 @@
 import { useState } from 'react';
 
-import type { TripDay, TripStep } from '../types/trip';
-import { useAppSelector } from '../store/hooks';
+import type {
+  TripDay,
+  TripStep,
+  StepDraft,
+  StepTextField,
+  StepOptionalField,
+} from '../types/trip';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+
+import NewStep from './NewStep';
+import { stepAdded } from '../store/tripSlice';
 
 import settingIcon from '../assets/icons/setting.svg';
 import more from '../assets/icons/more.svg';
@@ -16,12 +25,35 @@ type TripDayCardProps = {
   dayNumber: number;
 };
 
+const createEmptyStep = (): StepDraft => ({
+  id: crypto.randomUUID(),
+  name: '',
+  icon: null,
+  startTime: '',
+  endTime: '',
+  description: '',
+  cost: '',
+  duration: '',
+  shortNote: '',
+  note: '',
+  address: '',
+  link: '',
+  booking: '',
+  attachments: [],
+  visibleFields: [],
+});
+
 function TripDayCard({ day, dayNumber }: TripDayCardProps) {
   const language = useAppSelector((state) => state.settings.language);
   const locale = language === 'en' ? 'en-US' : 'ru-RU';
   const { trip: messages } = useMessages();
 
+  const dispatch = useAppDispatch();
+
   const [isCollapsed, setIsCollapsed] = useState(false);
+
+  const [addedDay, setAddedDay] = useState(false);
+  const [stateStep, setStateStep] = useState<StepDraft>(createEmptyStep);;
 
   const toggleLabel = isCollapsed
     ? messages.expandStep
@@ -45,28 +77,74 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
       })
     : '';
    
-    //
-    const sortedSteps = [...day.steps].sort((a, b) => {
-      if (!a.startTime && !b.startTime) return 0;
-      if (!a.startTime) return 1;
-      if (!b.startTime) return -1;
+  const sortedSteps = [...day.steps].sort((a, b) => {
+    if (!a.startTime && !b.startTime) return 0;
+    if (!a.startTime) return 1;
+    if (!b.startTime) return -1;
 
-      return a.startTime.localeCompare(b.startTime);
-    });
+    return a.startTime.localeCompare(b.startTime);
+  });
 
-    const renderOptionalInfo = (step: TripStep) => {
-      const filledValues = Object.entries(step)
-        .filter(([key]) => ['cost', 'duration', 'shortNote', 'address', 'link'].includes(key))
-        .filter(([, value]) => {
-          if (typeof value === 'string') return value.trim() !== '';
-          return value !== null && value !== undefined;
-        })
-        .map(([, value]) => value);
-      
-      const detailsText = filledValues.join(' · ');
+  const renderOptionalInfo = (step: TripStep) => {
+    const filledValues = Object.entries(step)
+      .filter(([key]) => ['cost', 'duration', 'shortNote', 'address', 'link'].includes(key))
+      .filter(([, value]) => {
+        if (typeof value === 'string') return value.trim() !== '';
+        return value !== null && value !== undefined;
+      })
+      .map(([, value]) => value);
+    
+    const detailsText = filledValues.join(' · ');
 
-      return detailsText;
+    return detailsText;
+  };
+
+  const handleStepAdd = () => {
+    const newStep: StepDraft = {
+      id: crypto.randomUUID(),
+      name: '',
+      icon: null,
+      startTime: '',
+      endTime: '',
+      description: '',
+      cost: '',
+      duration: '',
+      shortNote: '',
+      note: '',
+      address: '',
+      link: '',
+      booking: '',
+      attachments: [],
+      visibleFields: []
     };
+
+    setStateStep(newStep);
+    setAddedDay(true);
+  };
+
+  const handleStepFieldChange = ( _stepId: string, field: StepTextField,  value: string ) => {
+    setStateStep((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleStepFieldAdd = ( _stepId: string, field: StepOptionalField ) => {
+    setStateStep((prev) => ({ ...prev, visibleFields: prev.visibleFields.includes(field)
+        ? prev.visibleFields
+        : [...prev.visibleFields, field]}
+    ));
+  };
+  
+  const handleDeleteStep = ( _stepId: string ) => {
+    setStateStep(createEmptyStep());
+    setAddedDay(false);
+  };
+
+  const handleSaveStep = () => {
+    const { visibleFields, attachments, ...savedStep } = stateStep;
+    dispatch(stepAdded({ dayId: day.id, step: savedStep }));
+
+    setStateStep(createEmptyStep());
+    setAddedDay(false);
+  };
 
   return (
     <section
@@ -188,28 +266,55 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
       }
 
       {/* Add step */}
-      <div>
-        <button
-          type='button'
-          className='trip-day__add-btn'
-        >
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 11 11"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path d="M5.38003 -4.76837e-06V4.72H10.02V5.31999H5.38003V10.02H4.66003V5.31999H2.95639e-05V4.72H4.66003V-4.76837e-06H5.38003Z"
-              fill="currentColor"
-            />
-          </svg>
-          <p>
-            {messages.addStep}
-          </p>
-        </button>
-      </div>
+      {!isCollapsed && (
+         addedDay 
+          ? (
+            <div className='trip-day__step-add-group'>
+              <NewStep
+                key={stateStep.id}
+                step={stateStep}
+                stepNumber={sortedSteps.length + 1}
+                onStepDelete={handleDeleteStep}
+                onFieldChange={handleStepFieldChange}
+                onFieldAdd={handleStepFieldAdd}
+              />
+
+              <button
+                type="button"
+                className='btn-primary trip-day__step-add-btn'
+                onClick={handleSaveStep}
+              >
+                {messages.saveStep}
+              </button>
+            </div>
+          ) : (
+            <div>
+              <button
+                type='button'
+                className='trip-day__add-btn'
+                onClick={handleStepAdd}
+              >
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 11 11"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path d="M5.38003 -4.76837e-06V4.72H10.02V5.31999H5.38003V10.02H4.66003V5.31999H2.95639e-05V4.72H4.66003V-4.76837e-06H5.38003Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <p>
+                  {messages.addStep}
+                </p>
+              </button>
+            </div>
+          )
+        )
+      }
+      
     </section>
   )
 };

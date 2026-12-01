@@ -40,7 +40,8 @@
     "daySetting": "Настройки дня",
     "collapseStep": "Свернуть шаг",
     "expandStep": "Развернуть шаг",
-    "addStep": "Добавить шаг"
+    "addStep": "Добавить шаг",
+    "saveStep": "Сохранить шаг"
   },
 
   "newDay": {

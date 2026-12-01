@@ -173,10 +173,6 @@
   color: var(--section-accent);
 }
 
-/* .trip-group__unassigned .trip-day__step__time-primary {
-  color: var(--color-section-gray-accent);
-} */
-
 .trip-day__step__name {
   font-size: 16px;
   line-height: 24px;
@@ -242,4 +238,15 @@
 
 .sidebar--collapsed .trip-day__collapse-icon-bottom {
   transform: rotate(-90deg);
+}
+
+.trip-day__step-add-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.trip-day__step-add-btn {
+  
 }

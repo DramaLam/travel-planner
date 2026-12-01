@@ -294,10 +294,10 @@
   background-color: var(--section-tint);
 }
 
-/* .trip-group__unassigned .trip__day-number {
-  color: var(--color-section-gray-accent);
-  background-color: var(--color-section-gray-tint);
-} */
+.trip__day-number__new {
+  color: var(--color-section-purple-accent);
+  background-color: var(--color-section-purple-tint);
+}
 
 .trip__day-number-text {
   transform: translateY(-4px);
@@ -306,6 +306,8 @@
 .trip-editor__plus {
   align-self: center;
   border-color: transparent;
+  color: var(--color-section-purple-accent);
+  background-color: var(--color-section-purple-tint);
 }
 
 .trip-editor__plus:hover {

@@ -41,7 +41,8 @@
     "stepsHidden": "Expand or collapse steps",
     "collapseStep": "Collapse step",
     "expandStep": "Expand step",
-    "addStep": "Add step"
+    "addStep": "Add step",
+    "saveStep": "Save step"
   },
 
   "newDay": {

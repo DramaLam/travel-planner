@@ -1,5 +1,6 @@
 import type {
   TripDay,
+  TripStep,
   TripSectionData,
   TripDayGroup,
   SectionColor,
@@ -181,6 +182,19 @@ const tripSlice = createSlice({
         groups: action.payload.groups ?? [],
       };
     },
+
+    stepAdded(
+      state,
+      action: PayloadAction<{ dayId: string; step: TripStep }>
+    ) {
+      const { dayId, step } = action.payload;
+
+      const day = state.days.find((day) => day.id === dayId);
+
+      if (!day) return;
+
+      day.steps.push(step);
+    }
   },
 });
 
@@ -189,6 +203,7 @@ export const {
   dayAdded,
   sectionAdded,
   tripRestored,
+  stepAdded,
 } = tripSlice.actions;
 
 export default tripSlice.reducer;
