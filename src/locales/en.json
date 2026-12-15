@@ -1,7 +1,9 @@
 {
   "app": {
     "name": "Travel Planner",
-    "save": "Saved"
+    "save": "Saved",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
 
   "navigation": {

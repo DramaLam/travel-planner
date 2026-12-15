@@ -22,3 +22,29 @@
 .app-layout__editor > .main {
   flex: 1;
 }
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+
+  display: none
+}
+
+.menu-overlay__panel {
+  background-color: var(--color-surface-sidebar);
+  width: min(80%, 320px);
+  height: 100%;
+}
+
+@media (width < 1024px) {
+  .app-layout,
+  .app-layout:has(> .sidebar--collapsed) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-overlay {
+    display: block;
+  }
+}

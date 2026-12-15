@@ -1,4 +1,4 @@
-.sidebar {
+.app-layout > .sidebar {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -97,9 +97,26 @@
   transform: rotate(-90deg);
 }
 
+.sidebar__close-button {
+  display: none;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text-secondary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sidebar__chevron-top,
   .sidebar__chevron-bottom {
     transition: none;
+  }
+}
+
+@media (width < 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar__close-button {
+    display: flex
   }
 }

@@ -40,7 +40,11 @@ const bottomItems: SidebarItem[] = [
   { href: '#settings', labelKey: 'settings', icon: settingsIcon },
 ];
 
-function Sidebar() {
+type SidebarProps = {
+  variant?: 'desktop' | 'drawer';
+};
+
+function Sidebar({ variant = 'desktop' }: SidebarProps) {
   const { navigation: messages } = useMessages();
 
   const [activeHash, setActiveHash] = useState(

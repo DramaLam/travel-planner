@@ -76,6 +76,22 @@ button:hover {
   background-color: var(--color-action-secondary-hover);
 }
 
+.no-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+
+  background-color: transparent;
+  border: none;
+}
+
+.no-button:hover {
+  background-color: transparent;
+  border: none;
+}
+
 .btn-primary {
   border-color: transparent;
   color: var(--color-text-inverse);
