@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { useAppSelector } from './store/hooks';
 
@@ -58,10 +58,6 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const changeMenuVision = () => setIsMenuOpen(!isMenuOpen);
-
   return (
     <>
       <Header
@@ -100,7 +96,7 @@ function App() {
       )}
 
       <div className='app-layout'>
-        <Sidebar />
+        <Sidebar variant='desktop'/>
         
         <div
           className='app-layout__editor'

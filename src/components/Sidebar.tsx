@@ -52,6 +52,8 @@ function Sidebar({ variant = 'desktop' }: SidebarProps) {
   );
 
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const isDesktop = variant === 'desktop';
+  const isCompact = isDesktop && isCollapsed;
 
   const toggleLabel = isCollapsed
     ? messages.expandMenu
@@ -99,7 +101,7 @@ function Sidebar({ variant = 'desktop' }: SidebarProps) {
 };
 
   return (
-    <aside className={isCollapsed ? 'sidebar sidebar--collapsed' : 'sidebar'}>
+    <aside className={isCompact ? 'sidebar sidebar--collapsed' : 'sidebar'}>
       <nav className="sidebar__nav">
         <ul className="sidebar__list">
           {mainItems.map(renderLink)}
@@ -110,30 +112,32 @@ function Sidebar({ variant = 'desktop' }: SidebarProps) {
         </ul>
       </nav>
 
-      <button
-        type="button"
-        className="sidebar__link sidebar__toggle"
-        aria-expanded={!isCollapsed}
-        aria-label={toggleLabel}
-        title={isCollapsed ? toggleLabel : undefined}
-        onClick={() => setIsCollapsed((previous) => !previous)}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.33333"
-          strokeLinecap="round"
-          aria-hidden="true"
+      {isDesktop && (
+        <button
+          type="button"
+          className="sidebar__link sidebar__toggle"
+          aria-expanded={!isCollapsed}
+          aria-label={toggleLabel}
+          title={isCollapsed ? toggleLabel : undefined}
+          onClick={() => setIsCollapsed((previous) => !previous)}
         >
-          <path className="sidebar__chevron-top" d="M12.5 5L7.5 10" />
-          <path className="sidebar__chevron-bottom" d="M7.5 10L12.5 15" />
-        </svg>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.33333"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path className="sidebar__chevron-top" d="M12.5 5L7.5 10" />
+            <path className="sidebar__chevron-bottom" d="M7.5 10L12.5 15" />
+          </svg>
 
-        {!isCollapsed && <span>{toggleLabel}</span>}
-      </button>
+          {!isCompact && <span>{toggleLabel}</span>}
+        </button>
+      )}
     </aside>
   );
 }
