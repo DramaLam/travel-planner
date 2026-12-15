@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { useAppSelector } from './store/hooks';
 
@@ -54,12 +54,18 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const closeMenu = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      // вызов функции крестика
+    }
+  }
+
   return (
     <>
       <Header />
 
       <div className='app-layout'>
-        <Sidebar />
+        <Sidebar variant='desktop'/>
         
         <div
           className='app-layout__editor'

@@ -8,6 +8,12 @@ import './styles/index.css';
 import App from './App.tsx'
 import { saveStarted, saveSucceeded, saveFailed } from './store/saveStatusSlice';
 
+if (import.meta.env.DEV) {
+  import('eruda').then(({ default: eruda }) => {
+    eruda.init();
+  });
+}
+
 async function startApp() {
   try {
     const trip = await loadTrip();
