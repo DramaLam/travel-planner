@@ -15,12 +15,16 @@
 }
 
 .settings__setting {
-  padding: 24px;
-  border-radius: 16px;
-  border: 1px solid var(--color-border-default);
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  padding: 24px;
+
+  width: min(100%, 1000px);;
+
+  border-radius: 16px;
+  border: 1px solid var(--color-border-default);
   background-color: var(--color-surface-card);
 }
 
@@ -139,9 +143,46 @@
 
 .settings__theme-preview {
   width: 266px;
-  height: 94px;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
 }
 
 .settings__setting-option__language {
-  width: 468px;
+  width: 100%;
+}
+
+@media (width < 768px) {
+  .settings { 
+    padding: 16px;
+
+    gap: 14px;
+  }
+  .settings__setting {
+    padding: 14px;
+
+    gap: 9px;
+  }
+
+  .settings__setting-options {
+    flex-direction: column;
+
+    gap: 9px;
+  }
+
+  .settings__setting-option {
+    padding: 13px;
+  }
+
+  .settings__setting-option__theme {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 8px 12px;
+  }
+
+  .settings__theme-preview {
+    width: max(70px, 120px);
+  }
 }

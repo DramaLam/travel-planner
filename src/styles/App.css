@@ -49,6 +49,17 @@ html:has(.menu-overlay) {
   overflow: hidden;
 }
 
+@media (width >= 1024px) {
+  .app-layout > .sidebar {
+    position: sticky;
+    top: var(--layout-header-height);
+    align-self: start;
+    height: calc(100dvh - var(--layout-header-height));
+    overflow-y: auto;
+  }
+}
+
+
 @media (width < 1024px) {
   .app-layout,
   .app-layout:has(> .sidebar--collapsed) {

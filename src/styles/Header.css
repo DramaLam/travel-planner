@@ -1,4 +1,8 @@
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,6 +46,16 @@
   width: 44px;
   height: 44px;
   color: var(--color-text-secondary);
+}
+
+@media (width >= 1024px) {
+  #root {
+    --layout-header-height: 64px;
+  }
+
+  .header {
+    height: var(--layout-header-height);
+  }
 }
 
 @media (width < 1024px) {
