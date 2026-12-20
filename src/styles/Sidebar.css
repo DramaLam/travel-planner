@@ -1,4 +1,4 @@
-.app-layout > .sidebar {
+.sidebar {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -49,6 +49,7 @@
   flex: 1;
   flex-direction: column;
   gap: 24px;
+  min-width: 100%;
 }
 
 .sidebar__bottom-list {
@@ -112,7 +113,7 @@
 }
 
 @media (width < 1024px) {
-  .sidebar {
+  .app-layout > .sidebar {
     display: none;
   }
 

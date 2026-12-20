@@ -29,13 +29,24 @@
   background: rgba(0, 0, 0, 0.7);
   z-index: 100;
 
-  display: none
+  display: none;
 }
 
 .menu-overlay__panel {
-  background-color: var(--color-surface-sidebar);
+  display: flex;
+  flex-direction: column;
   width: min(80%, 320px);
   height: 100%;
+  background-color: var(--color-surface-sidebar);
+}
+
+.menu-overlay__panel > .sidebar {
+  flex: 1;
+  /* overflow-y: auto; */
+} 
+
+html:has(.menu-overlay) {
+  overflow: hidden;
 }
 
 @media (width < 1024px) {

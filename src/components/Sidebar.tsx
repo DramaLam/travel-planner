@@ -42,9 +42,10 @@ const bottomItems: SidebarItem[] = [
 
 type SidebarProps = {
   variant?: 'desktop' | 'drawer';
+  onNavigate?: () => void;
 };
 
-function Sidebar({ variant = 'desktop' }: SidebarProps) {
+function Sidebar({ variant = 'desktop', onNavigate }: SidebarProps) {
   const { navigation: messages } = useMessages();
 
   const [activeHash, setActiveHash] = useState(
@@ -79,6 +80,7 @@ function Sidebar({ variant = 'desktop' }: SidebarProps) {
         aria-current={activeHash === href ? 'location' : undefined}
         aria-label={isCollapsed ? label : undefined}
         title={isCollapsed ? label : undefined}
+        onClick={onNavigate}
       >
         <svg
           width="20"
