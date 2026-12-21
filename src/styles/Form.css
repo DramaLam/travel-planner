@@ -41,19 +41,12 @@
 /* Названия полей */
 .form__label {
   margin-left: 10px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
+
   color: var(--color-text-primary);
 }
 
 /* Текст внутри input и textarea */
 .form__input {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 22px;
   color: var(--color-text-primary);
 }
 
@@ -66,10 +59,7 @@
 /* Маленькие поясняющие надписи */
 .form__hint {
   margin-left: 10px;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 18px;
+  
   color: var(--color-text-secondary);
 }
 

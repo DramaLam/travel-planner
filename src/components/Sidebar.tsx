@@ -75,7 +75,7 @@ function Sidebar({ variant = 'desktop', onNavigate }: SidebarProps) {
     return (
     <li key={href}>
       <a
-        className="sidebar__link"
+        className="text-ui-medium sidebar__link"
         href={href}
         aria-current={activeHash === href ? 'location' : undefined}
         aria-label={isCollapsed ? label : undefined}
@@ -117,7 +117,7 @@ function Sidebar({ variant = 'desktop', onNavigate }: SidebarProps) {
       {isDesktop && (
         <button
           type="button"
-          className="sidebar__link sidebar__toggle"
+          className="text-ui-medium sidebar__link sidebar__toggle"
           aria-expanded={!isCollapsed}
           aria-label={toggleLabel}
           title={isCollapsed ? toggleLabel : undefined}

@@ -196,7 +196,7 @@ function TripEditor() {
         }
         </div>
 
-        <p className="trip-editor__description">
+        <p className="trip-editor__description text-body">
           {messages.emptyDescription}
         </p>
       </div>
@@ -223,7 +223,7 @@ function TripEditor() {
         {/* No one days */}
         {days.length === 0 && !isCreatingDay && (
           <div className='trip-editor__day__title-group'>
-            <h2 className='trip-editor__day__title'>
+            <h2 className='trip-editor__day__title text-heading-sm'>
               {messages.firstDayTitle}
             </h2>
 

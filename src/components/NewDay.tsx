@@ -153,7 +153,12 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
       <div className='form__group'>
         {/* Day name */}
         <div className='form__field'>
-          <label htmlFor="" className='form__label'>{messages.name.label} *</label>
+          <label
+            htmlFor=""
+            className='form__label text-label'
+          >
+            {messages.name.label} *
+          </label>
           <input
             type="text"
             placeholder={messages.name.placeholder}
@@ -165,10 +170,15 @@ function NewDay({ dayNumber, onCancel, onSave }: NewDayProps) {
 
         {/* Day date */}
         <div  className='form__field'>
-          <label htmlFor="" className='form__label'>{messages.date.label}</label>
+          <label
+            htmlFor=""
+            className='form__label text-label'
+          >
+            {messages.date.label}
+          </label>
           <input
             type="date"
-            className={`form__input ${state.date === '' ? 'form__input--empty' : ''} form__field--date` }
+            className={`form__input text-body-sm ${state.date === '' ? 'form__input--empty' : ''} form__field--date` }
             value={state.date}
             onChange={handleDayDateChange}
           />

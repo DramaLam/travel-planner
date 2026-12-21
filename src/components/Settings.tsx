@@ -23,7 +23,7 @@ function Settings() {
         <h1>
           {messages.title}
         </h1>
-        <p>
+        <p className='text-body-sm'>
           {messages.description}
         </p>
       </header>
@@ -34,13 +34,13 @@ function Settings() {
             {messages.themeTitle}
           </h2>
 
-          <p className='settings__setting-title__description'>
+          <p className='settings__setting-title__description text-body-sm'>
             {messages.themeDescription}
           </p>
         </div>
 
         <div className='settings__setting-options'>
-          <label className='settings__setting-option settings__setting-option__theme'>
+          <label className='text-control settings__setting-option settings__setting-option__theme'>
             <img
               src={themeLight}
               alt=""
@@ -60,7 +60,7 @@ function Settings() {
             
           </label>
 
-          <label className='settings__setting-option settings__setting-option__theme'>
+          <label className='text-control settings__setting-option settings__setting-option__theme'>
             <img
               src={themeDark}
               alt=""
@@ -79,7 +79,7 @@ function Settings() {
             </div>
           </label>
 
-          <label className='settings__setting-option settings__setting-option__theme'>
+          <label className='text-control settings__setting-option settings__setting-option__theme'>
             <img
               src={themeSystem}
               alt=""
@@ -107,13 +107,13 @@ function Settings() {
             {messages.languageTitle}
           </h2>
 
-          <p className='settings__setting-title__description'>
+          <p className='settings__setting-title__description text-body-sm'>
             {messages.languageDescription}
           </p>
         </div>
 
         <div className='settings__setting-options'>
-          <label className='settings__setting-option settings__setting-option__language'>
+          <label className='text-control settings__setting-option settings__setting-option__language'>
             <input
               type="radio"
               name="language"
@@ -123,12 +123,12 @@ function Settings() {
             />
             English
 
-            <p className='settings__setting-option__default'>
+            <p className='text-caption settings__setting-option__default'>
               {messages.defaultLabel}
             </p>
           </label>
 
-          <label className='settings__setting-option settings__setting-option__language'>
+          <label className='text-control settings__setting-option settings__setting-option__language'>
             <input
               type="radio"
               name="language"
@@ -141,7 +141,7 @@ function Settings() {
         </div>
       </fieldset>
 
-      <p className='settings__setting-title__description'>
+      <p className='settings__setting-title__description text-body-sm'>
         {messages.info}
       </p>
     </main>

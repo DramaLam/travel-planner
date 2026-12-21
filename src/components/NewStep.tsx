@@ -83,7 +83,7 @@ function NewStep({
         <div className='form__field'>
           <label
             htmlFor={`${step.id}-name`}
-            className='form__label'
+            className='form__label text-label'
           >
             {messages.name.label} *
           </label>
@@ -103,7 +103,7 @@ function NewStep({
               id={`${step.id}-name`}
               type="text"
               value={step.name}
-              className="form__input form__input--embedded"
+              className="form__input text-body-sm form__input--embedded"
               placeholder={messages.name.placeholder}
               ref={nameInputRef}
               onChange={(e) => onFieldChange(step.id, "name", e.target.value)}
@@ -118,7 +118,7 @@ function NewStep({
             <div className='form__field'>
               <label
                 htmlFor={`${step.id}-startTime`}
-                className='form__label'
+                className='form__label text-label'
               >
                 {messages.time.start}
               </label>
@@ -127,7 +127,7 @@ function NewStep({
                 id={`${step.id}-startTime`}
                 value={step.startTime}
                 type="time"
-                className='form__input'
+                className='form__input text-body-sm'
                 placeholder={messages.time.placeholder}
                 onFocus={() => setActiveTimeField('startTime')}
                 onChange={(e) => onFieldChange(step.id, "startTime", e.target.value)}
@@ -138,7 +138,7 @@ function NewStep({
             <div className='form__field'>
               <label
                 htmlFor={`${step.id}-endTime`}
-                className='form__label'
+                className='form__label text-label'
               >
                 {messages.time.end}
               </label>
@@ -147,7 +147,7 @@ function NewStep({
                 id={`${step.id}-endTime`}
                 value={step.endTime}
                 type="time"
-                className={`form__input ${hasTimeError ? 'form__input-error' : ''}`}
+                className={`form__input text-body-sm ${hasTimeError ? 'form__input-error' : ''}`}
                 placeholder={messages.time.placeholder}
                 onFocus={() => setActiveTimeField('endTime')}
                 onChange={(e) => onFieldChange(step.id, "endTime", e.target.value)}
@@ -163,7 +163,7 @@ function NewStep({
 
           {/* Quick time options */}
           <div className='form__time-group'>
-            <p className='form__hint'>{messages.time.quickOptions}</p>
+            <p className='text-caption form__hint'>{messages.time.quickOptions}</p>
 
             <div className='form__time-options'>
               <button
@@ -207,7 +207,7 @@ function NewStep({
               </button>
             </div>
 
-            <p className='form__hint'>{messages.time.quickOptionsHint}</p>
+            <p className='text-caption form__hint'>{messages.time.quickOptionsHint}</p>
           </div>
         </div>
 
@@ -215,7 +215,7 @@ function NewStep({
         <div className='form__field'>
           <label
             htmlFor={`${step.id}-description`}
-            className='form__label'
+            className='form__label text-label'
           >
             {messages.description.label}
           </label>
@@ -223,7 +223,7 @@ function NewStep({
           <textarea
             id={`${step.id}-description`}
             value={step.description}
-            className="form__description form__input"
+            className="form__description form__input text-body-sm"
             placeholder={messages.description.placeholder}
             onChange={(e) => onFieldChange(step.id, "description", e.target.value)}
           />
@@ -237,7 +237,7 @@ function NewStep({
               <div className='form__field'>
                 <label
                   htmlFor={`${step.id}-cost`}
-                  className='form__label'
+                  className='form__label text-label'
                 >
                   {messages.cost.label}
                 </label>
@@ -246,7 +246,7 @@ function NewStep({
                   id={`${step.id}-cost`}
                   value={step.cost}
                   type="text"
-                  className='form__input'
+                  className='form__input text-body-sm'
                   placeholder={messages.cost.placeholder}
                   onChange={(e) => onFieldChange(step.id, "cost", e.target.value)}
                 />
@@ -258,7 +258,7 @@ function NewStep({
               <div className='form__field'>
                 <label
                   htmlFor={`${step.id}-duration`}
-                  className='form__label'
+                  className='form__label text-label'
                 >
                   {messages.duration.label}
                 </label>
@@ -267,7 +267,7 @@ function NewStep({
                   id={`${step.id}-duration`}
                   value={step.duration}
                   type="text"
-                  className='form__input'
+                  className='form__input text-body-sm'
                   placeholder={messages.duration.placeholder}
                   onChange={(e) => onFieldChange(step.id, "duration", e.target.value)}
                 />
@@ -281,7 +281,7 @@ function NewStep({
           <div className='form__field'>
             <label
               htmlFor={`${step.id}-shortNote`}
-              className='form__label'
+              className='form__label text-label'
             >
               {messages.shortNote.label}
             </label>
@@ -290,7 +290,7 @@ function NewStep({
               id={`${step.id}-shortNote`}
               value={step.shortNote}
               type="text"
-              className='form__input'
+              className='form__input text-body-sm'
               placeholder={messages.shortNote.placeholder}
               onChange={(e) => onFieldChange(step.id, "shortNote", e.target.value)}
             />
@@ -302,7 +302,7 @@ function NewStep({
           <div className='form__field'>
             <label
               htmlFor={`${step.id}-note`}
-              className='form__label'
+              className='form__label text-label'
             >
               {messages.note.label}
             </label>
@@ -310,7 +310,7 @@ function NewStep({
             <textarea
               id={`${step.id}-note`}
               value={step.note}
-              className="form__description form__input"
+              className="form__description form__input text-body-sm"
               placeholder={messages.note.placeholder}
               onChange={(e) => onFieldChange(step.id, "note", e.target.value)}
             />
@@ -322,7 +322,7 @@ function NewStep({
           <div className='form__field'>
             <label
               htmlFor={`${step.id}-address`}
-              className='form__label'
+              className='form__label text-label'
             >
               {messages.address.label}
             </label>
@@ -331,7 +331,7 @@ function NewStep({
               id={`${step.id}-address`}
               value={step.address}
               type="text"
-              className='form__input'
+              className='form__input text-body-sm'
               placeholder={messages.address.placeholder}
               onChange={(e) => onFieldChange(step.id, "address", e.target.value)}
             />
@@ -343,7 +343,7 @@ function NewStep({
           <div className='form__field'>
           <label
             htmlFor={`${step.id}-link`}
-            className='form__label'
+            className='form__label text-label'
           >
             {messages.link.label}
           </label>
@@ -352,7 +352,7 @@ function NewStep({
             id={`${step.id}-link`}
             value={step.link}
             type="text"
-            className='form__input'
+            className='form__input text-body-sm'
             placeholder={messages.link.placeholder}
             onChange={(e) => onFieldChange(step.id, "link", e.target.value)}
           />
@@ -364,7 +364,7 @@ function NewStep({
           <div className='form__field'>
             <label
               htmlFor=""
-              className='form__label'
+              className='form__label text-label'
             >
               {messages.attachment.label}
             </label>
@@ -372,7 +372,7 @@ function NewStep({
             <div className="form__input-group">
               <input
                 type="file"
-                className='form__input form__input--embedded'
+                className='form__input text-body-sm form__input--embedded'
               />
 
               <button
@@ -413,7 +413,7 @@ function NewStep({
           <div className='form__field'>
             <label
               htmlFor={`${step.id}-booking`}
-              className='form__label update-soon'
+              className='form__label text-label update-soon'
             >
               {messages.booking.label}
             </label>
@@ -422,7 +422,7 @@ function NewStep({
               id={`${step.id}-booking`}
               value={step.booking}
               type="text"
-              className='form__input update-soon'
+              className='form__input text-body-sm update-soon'
               placeholder={messages.booking.placeholder}
               onChange={(e) => onFieldChange(step.id, "booking", e.target.value)}
             />
@@ -431,7 +431,11 @@ function NewStep({
 
         {/* Add fields to step */}
         <div className='form__field'>
-          <p className='form__label'>{messages.additionalFields.title}</p>
+          <p
+            className='form__label text-label'
+          >
+            {messages.additionalFields.title}
+          </p>
 
           <div className='form__add-field-group'>
             {!step.visibleFields.includes('cost') && (

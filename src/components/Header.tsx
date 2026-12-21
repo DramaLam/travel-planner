@@ -64,7 +64,7 @@ function Header({ onOpenMenu }: HeaderProps) {
       </div>
 
       { writeStatus === 'saved' && !isTitleDirty && !isDayDirty && (
-        <div className='header__save'>
+        <div className='text-ui-medium header__save'>
           <svg
             width="20"
             height="20"

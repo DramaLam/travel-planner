@@ -83,10 +83,10 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
         className="modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="modal-title"
+        aria-labelledby="modal-title text-heading-sm"
       >
         <h2
-          className="modal-title"
+          className="modal-title text-heading-sm"
           id="modal-title"
         >
           {messages.title}
@@ -94,7 +94,7 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
 
         {/* Name */}
         <div className='form__field'>
-          <label htmlFor="" className='form__label'>{messages.name.label} *</label>
+          <label htmlFor="" className='form__label text-label'>{messages.name.label} *</label>
           <input
             className="create-section__name-input"
             type="text"
@@ -107,7 +107,7 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
 
         {/* Color */}
         <fieldset className='form__field modal-section'>
-          <legend className='form__label modal-section__label'>
+          <legend className='form__label text-label modal-section__label'>
             {messages.color.label}
           </legend>
 
@@ -148,14 +148,17 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
 
         {/* Select Days*/}
         <fieldset className="form__field modal-section">
-          <legend className="form__label modal-section__label">
+          <legend className="form__label text-label modal-section__label">
             {messages.availableDays}
           </legend>
           
           {unassignedDays &&
             <div className="available-days">
               {unassignedDays.map((day) => (
-                <label className="available-days__item" key={day.id}>
+                <label
+                  className="available-days__item text-body-sm"
+                  key={day.id}
+                >
                   <input
                     type="checkbox"
                     checked={state.days.includes(day.id)}
@@ -187,7 +190,7 @@ function CreateSectionModal({ unassignedDays, onCancel }: NewSection) {
           }
 
           {unassignedDays.length > 0  ? (
-            <p className="form__hint available-days__hint">
+            <p className="text-caption form__hint available-days__hint">
               {messages.availableDaysDescription}
             </p>
           ) : (

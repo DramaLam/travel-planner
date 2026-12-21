@@ -180,12 +180,12 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
         {/* Day information */}
         <div className="trip-day__info">
           {date && (
-            <p className="trip-day__date">
+            <p className="text-caption trip-day__date">
               {formattedDate} · {weekday}
             </p>
           )}
 
-          <h3 className='trip-day__title'>
+          <h3 className='trip-day__title text-heading-sm'>
             {day.name}
           </h3>
         </div>
@@ -257,11 +257,11 @@ function TripDayCard({ day, dayNumber }: TripDayCardProps) {
                     {step.name}
                   </p>
                   
-                  <p className='trip-day__step__description'>
+                  <p className='trip-day__step__description text-body'>
                     {step.description}
                   </p>
 
-                  <p className='trip-day__step__optionalInfo'>
+                  <p className='text-label trip-day__step__optionalInfo'>
                     {renderOptionalInfo(step)}
                   </p>
                 </div>

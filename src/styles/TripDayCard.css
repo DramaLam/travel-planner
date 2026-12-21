@@ -66,10 +66,7 @@
 
 .trip-day__title {
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 28px;
+  
   color: var(--color-text-primary);
 }
 
@@ -91,8 +88,6 @@
   align-content: flex-start;
   margin: 0;
   
-  font-size: 12px;
-  line-height: 18px;
   color: var(--color-text-secondary);
 }
 
@@ -181,14 +176,10 @@
 }
 
 .trip-day__step__description {
-  font-size: 16px;
-  line-height: 24px;
   color: var(--color-text-secondary);
 }
 
 .trip-day__step__optionalInfo {
-  font-size: 14px;
-  line-height: 20px;
   color: var(--color-text-secondary);
 }
 
